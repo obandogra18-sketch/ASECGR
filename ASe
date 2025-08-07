@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis Estratégico de Liquidez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .kpi-card {
+            background-color: #f8fafc;
+            border-left: 5px solid;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#003f5c] mb-2">Navegando la Tormenta de Liquidez</h1>
+            <p class="text-lg text-slate-600">Un Plan de Acción Estratégico para Nuestra Asociación</p>
+        </header>
+
+        <main class="space-y-12">
+
+            <section id="dilema" class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-2">Nuestro Dilema Actual</h2>
+                <p class="text-center text-slate-600 max-w-3xl mx-auto mb-8">
+                    Enfrentamos un desequilibrio crítico: la confianza de nuestros asociados se traduce en ahorros crecientes, pero nuestra capacidad para colocar créditos se ha estancado. Este exceso de liquidez está comprimiendo nuestro margen financiero y amenaza la rentabilidad a largo plazo.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-center">
+                    <div class="kpi-card p-6 rounded-lg shadow-sm border-[#ff6361]">
+                        <p class="text-5xl font-bold text-[#ff6361]">📈</p>
+                        <h3 class="text-2xl font-semibold text-slate-800 mt-2">Ahorros Crecientes</h3>
+                        <p class="text-slate-500 mt-1">Captamos fondos a un ritmo robusto, superando nuestras necesidades operativas.</p>
+                    </div>
+                    <div class="kpi-card p-6 rounded-lg shadow-sm border-[#ffa600]">
+                        <p class="text-5xl font-bold text-[#ffa600]">➡️</p>
+                        <h3 class="text-2xl font-semibold text-slate-800 mt-2">Créditos Estancados</h3>
+                        <p class="text-slate-500 mt-1">Nuestra cartera de préstamos no crece al mismo ritmo, dejando capital ocioso.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="mercado" class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-2">El Mercado Ha Cambiado</h2>
+                <p class="text-center text-slate-600 max-w-3xl mx-auto mb-8">
+                    El Banco Central de Costa Rica ha reducido agresivamente sus tasas de referencia para estimular la economía. Esta acción ha abaratado el crédito en todo el sistema financiero, una tendencia que la Tasa Básica Pasiva (TBP) refleja claramente.
+                </p>
+                <div class="chart-container mx-auto">
+                    <canvas id="tpmTbpChart"></canvas>
+                </div>
+            </section>
+
+            <section id="desajuste" class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-2">El Desajuste: ¿Por Qué Perdemos Competitividad?</h2>
+                 <p class="text-center text-slate-600 max-w-3xl mx-auto mb-8">
+                    Nuestras tasas no se han movido a la par del mercado. Esto nos deja en una posición vulnerable: somos caros para prestar y demasiado atractivos para ahorrar, una combinación insostenible.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="w-full">
+                         <div class="chart-container mx-auto">
+                            <canvas id="tasasComparativaChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <div class="text-center bg-slate-100 p-8 rounded-lg shadow-inner">
+                            <p class="text-2xl font-bold text-[#bc5090]">"Estamos financiándonos caro y prestando caro en un mercado que es barato."</p>
+                            <p class="mt-4 text-slate-600">Esta paradoja debilita nuestro propósito fundamental y aleja a los asociados que buscan las mejores condiciones financieras.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="proyeccion" class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-2">Proyección 2025-2026: La Tendencia Continuará</h2>
+                <p class="text-center text-slate-600 max-w-3xl mx-auto mb-8">
+                    Las previsiones indican que las tasas de interés se mantendrán en niveles bajos. El problema no se resolverá por sí solo; requiere una acción proactiva de nuestra parte para realinear nuestra estrategia con la realidad económica.
+                </p>
+                <div class="chart-container mx-auto">
+                    <canvas id="proyeccionTpmChart"></canvas>
+                </div>
+            </section>
+
+            <section id="plan" class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-2">Nuestro Plan de Acción en 3 Pasos</h2>
+                <p class="text-center text-slate-600 max-w-3xl mx-auto mb-8">
+                    Proponemos una estrategia clara y coordinada para convertir nuestro desafío de liquidez en una oportunidad de crecimiento y fortalecimiento.
+                </p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8">
+                    <div class="text-center p-6 bg-slate-100 rounded-lg shadow-sm flex-1">
+                        <p class="text-5xl">🔄</p>
+                        <h3 class="text-xl font-bold mt-2 text-[#58508d]">1. Sincronizar Tasas</h3>
+                        <p class="mt-2 text-slate-600">Ajustar nuestras tasas de ahorro y crédito para reflejar las condiciones del mercado y volver a ser competitivos.</p>
+                    </div>
+                    <div class="text-4xl font-thin text-slate-400 transform rotate-90 md:rotate-0">➔</div>
+                     <div class="text-center p-6 bg-slate-100 rounded-lg shadow-sm flex-1">
+                        <p class="text-5xl">🚀</p>
+                        <h3 class="text-xl font-bold mt-2 text-[#bc5090]">2. Impulsar Crédito</h3>
+                        <p class="mt-2 text-slate-600">Lanzar una campaña de mercadeo agresiva para colocar créditos, enfocada en la consolidación de deudas y nuevos proyectos.</p>
+                    </div>
+                    <div class="text-4xl font-thin text-slate-400 transform rotate-90 md:rotate-0">➔</div>
+                     <div class="text-center p-6 bg-slate-100 rounded-lg shadow-sm flex-1">
+                        <p class="text-5xl">💰</p>
+                        <h3 class="text-xl font-bold mt-2 text-[#ff6361]">3. Optimizar Liquidez</h3>
+                        <p class="mt-2 text-slate-600">Invertir el excedente de liquidez de manera segura en instrumentos de bajo riesgo para generar un rendimiento adicional.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="impacto" class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-2">El Impacto Esperado</h2>
+                <p class="text-center text-slate-600 max-w-3xl mx-auto mb-8">
+                    Al implementar este plan, transformaremos nuestra estructura de activos, pasando de una alta concentración de liquidez ociosa a una cartera de créditos más robusta y productiva.
+                </p>
+                <div class="chart-container mx-auto h-80 max-h-80">
+                    <canvas id="impactoChart"></canvas>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-12 pt-8 border-t border-slate-200">
+            <p class="text-slate-500">Análisis Financiero Estratégico | Asociación Solidarista | Agosto 2025</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const COLORS = {
+            main: '#003f5c',
+            secondary: '#58508d',
+            accent1: '#bc5090',
+            accent2: '#ff6361',
+            accent3: '#ffa600',
+            lightGray: '#cbd5e1',
+            darkGray: '#475569'
+        };
+
+        function wrapLabels(label) {
+            if (typeof label === 'string' && label.length > 16) {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > 16) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            }
+            return label;
+        }
+        
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+        
+        const commonChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: COLORS.darkGray,
+                        font: {
+                            family: "'Inter', sans-serif"
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: COLORS.darkGray,
+                        callback: function(value) {
+                            return value + '%';
+                        }
+                    },
+                    grid: {
+                        color: '#e2e8f0'
+                    }
+                },
+                x: {
+                    ticks: {
+                        color: COLORS.darkGray
+                    },
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        };
+
+        const tpmTbpData = {
+            labels: ['Ene 22', 'Jul 22', 'Ene 23', 'Jul 23', 'Ene 24', 'Jul 24', 'Ene 25', 'Jul 25'],
+            datasets: [{
+                label: 'Tasa de Política Monetaria (TPM)',
+                data: [1.25, 7.50, 9.00, 7.50, 6.00, 5.00, 4.25, 3.75],
+                borderColor: COLORS.accent2,
+                backgroundColor: 'rgba(255, 99, 97, 0.2)',
+                tension: 0.4,
+                yAxisID: 'y',
+                fill: true,
+            }, {
+                label: 'Tasa Básica Pasiva (TBP)',
+                data: [3.10, 4.20, 6.70, 6.60, 5.75, 5.10, 4.50, 4.00],
+                borderColor: COLORS.secondary,
+                backgroundColor: 'rgba(88, 80, 141, 0.2)',
+                tension: 0.4,
+                yAxisID: 'y',
+                fill: true,
+            }]
+        };
+        new Chart(document.getElementById('tpmTbpChart'), {
+            type: 'line',
+            data: tpmTbpData,
+            options: commonChartOptions
+        });
+
+        const tasasComparativaData = {
+            labels: ['Tasa de Ahorro (Pasiva)', 'Tasa de Crédito (Activa)'],
+            datasets: [{
+                label: 'Nuestras Tasas',
+                data: [5.5, 16.5],
+                backgroundColor: COLORS.accent1,
+                borderColor: COLORS.accent1,
+                borderWidth: 1
+            }, {
+                label: 'Tasas de Mercado',
+                data: [4.0, 12.8],
+                backgroundColor: COLORS.main,
+                borderColor: COLORS.main,
+                borderWidth: 1
+            }]
+        };
+        new Chart(document.getElementById('tasasComparativaChart'), {
+            type: 'bar',
+            data: tasasComparativaData,
+            options: { ...commonChartOptions, indexAxis: 'y' }
+        });
+
+        const proyeccionTpmData = {
+            labels: ['Jul 25', 'Dic 25', 'Jun 26', 'Dic 26'],
+            datasets: [{
+                label: 'Proyección TPM',
+                data: [3.75, 3.25, 3.00, 2.75],
+                borderColor: COLORS.accent2,
+                backgroundColor: 'rgba(255, 99, 97, 0.2)',
+                fill: 'start',
+                tension: 0.4,
+            }, {
+                label: 'Zona Neutral',
+                data: [3.25, 3.25, 3.25, 3.25],
+                borderColor: COLORS.lightGray,
+                borderDash: [5, 5],
+                pointRadius: 0,
+                fill: false
+            }, {
+                data: [2.75, 2.75, 2.75, 2.75],
+                borderColor: COLORS.lightGray,
+                borderDash: [5, 5],
+                pointRadius: 0,
+                fill: '-1',
+                backgroundColor: 'rgba(0, 63, 92, 0.1)'
+            }]
+        };
+        new Chart(document.getElementById('proyeccionTpmChart'), {
+            type: 'line',
+            data: proyeccionTpmData,
+            options: {
+                ...commonChartOptions,
+                scales: {
+                    ...commonChartOptions.scales,
+                    y: {
+                        ...commonChartOptions.scales.y,
+                        suggestedMin: 2,
+                        suggestedMax: 4.5
+                    }
+                }
+            }
+        });
+        
+        const impactoData = {
+            labels: ['Créditos Productivos', 'Liquidez Ociosa', 'Otras Inversiones'],
+            datasets: [{
+                label: 'Situación Actual',
+                data: [55, 35, 10],
+                backgroundColor: [COLORS.accent3, COLORS.lightGray, COLORS.darkGray],
+            }, {
+                label: 'Objetivo Estratégico',
+                data: [75, 15, 10],
+                backgroundColor: [COLORS.main, COLORS.accent2, COLORS.secondary],
+            }]
+        };
+        new Chart(document.getElementById('impactoChart'), {
+            type: 'doughnut',
+            data: impactoData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            color: COLORS.darkGray,
+                            font: {
+                                family: "'Inter', sans-serif"
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed !== null) {
+                                    label += context.parsed + '%';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
